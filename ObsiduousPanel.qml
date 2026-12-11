@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 // `import "."` makes the plugin directory a module, so the shell's own Panel
 // and BarWidget types have to be namespaced. This file is deliberately not
 // called Panel.qml for the same reason.
@@ -28,9 +29,9 @@ Ui.Panel {
   // foreground is animated to contrast the wallpaper behind a transparent bar,
   // so it can go near-black on a light wallpaper while this card stays dark —
   // using it in here is how a popup ends up dark-on-dark and unreadable.
-  readonly property color foreground: Color.popups.text
-  readonly property color dim: Util.alpha(Color.popups.text, 0.62)
-  readonly property color faint: Util.alpha(Color.popups.text, 0.40)
+  readonly property color foreground: Commons.Color.popups.text
+  readonly property color dim: Util.alpha(Commons.Color.popups.text, 0.62)
+  readonly property color faint: Util.alpha(Commons.Color.popups.text, 0.40)
 
   // Typing `vault:` turns the result list into a vault switcher. It lives in
   // the search field rather than behind the gear icon because switching vault
@@ -452,7 +453,7 @@ Ui.Panel {
               // makes the panel lie about that. The selected row keeps the
               // stronger fill and gains an accent edge; hover alone is fainter.
               color: row.current
-                ? Style.selectedFillFor(root.foreground, Color.accent, Color.urgent)
+                ? Style.selectedFillFor(root.foreground, Commons.Color.accent, Commons.Color.urgent)
                 : (rowMouse.containsMouse
                    ? Util.alpha(root.foreground, 0.05)
                    : "transparent")
@@ -464,7 +465,7 @@ Ui.Panel {
                 width: Style.space(2)
                 radius: width
                 visible: row.current
-                color: Color.accent
+                color: Commons.Color.accent
               }
 
               MouseArea {
@@ -587,7 +588,7 @@ Ui.Panel {
             height: vaultRowColumn.implicitHeight + Style.spacing.sm * 2
             radius: Style.cornerRadius
             color: vaultRow.current
-              ? Style.selectedFillFor(root.foreground, Color.accent, Color.urgent)
+              ? Style.selectedFillFor(root.foreground, Commons.Color.accent, Commons.Color.urgent)
               : (vaultMouse.containsMouse ? Util.alpha(root.foreground, 0.05) : "transparent")
 
             Rectangle {
@@ -597,7 +598,7 @@ Ui.Panel {
               width: Style.space(2)
               radius: width
               visible: vaultRow.current
-              color: Color.accent
+              color: Commons.Color.accent
             }
 
             MouseArea {
@@ -648,7 +649,7 @@ Ui.Panel {
                   return count + (vaultRow.entry.partial === true ? "+" : "")
                     + (count === 1 ? " note" : " notes")
                 }
-                color: vaultRow.missing ? Color.urgent : root.faint
+                color: vaultRow.missing ? Commons.Color.urgent : root.faint
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -658,7 +659,7 @@ Ui.Panel {
                 textFormat: Text.PlainText
                 visible: vaultRow.entry.current === true
                 text: "· current"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -686,7 +687,7 @@ Ui.Panel {
           anchors.right: parent.right
           anchors.left: resultsPane.right
           anchors.leftMargin: Style.spacing.md
-          color: Util.alpha(Color.popups.text, 0.04)
+          color: Util.alpha(Commons.Color.popups.text, 0.04)
           radius: Style.cornerRadius
 
           Column {
@@ -719,7 +720,7 @@ Ui.Panel {
                 for (var i = 0; i < tags.length; i++) out.push("#" + tags[i])
                 return out.join("  ")
               }
-              color: Color.accent
+              color: Commons.Color.accent
               elide: Text.ElideRight
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
@@ -781,7 +782,7 @@ Ui.Panel {
             anchors.right: parent.right
             anchors.bottom: composeActions.top
             anchors.bottomMargin: Style.spacing.md
-            color: Util.alpha(Color.popups.text, 0.04)
+            color: Util.alpha(Commons.Color.popups.text, 0.04)
             radius: Style.cornerRadius
 
             ScrollView {
@@ -842,7 +843,7 @@ Ui.Panel {
                 id: saveNoteButton
                 text: "Save as note"
                 tooltipText: "Write a new Markdown file in the vault"
-                foreground: Color.accent
+                foreground: Commons.Color.accent
                 bordered: true
                 enabled: composeField.text.trim() !== ""
                 onClicked: {
@@ -856,7 +857,7 @@ Ui.Panel {
                 id: saveDailyButton
                 text: "Save as daily note"
                 tooltipText: "Append a timestamped line to today's daily note"
-                foreground: Color.accent
+                foreground: Commons.Color.accent
                 bordered: true
                 enabled: composeField.text.trim() !== ""
                 onClicked: {
@@ -879,7 +880,7 @@ Ui.Panel {
                 ? ObsiduousState.captureError
                 : (ObsiduousState.lastCapture !== ""
                    ? "Saved to " + ObsiduousState.lastCapture : "")
-              color: ObsiduousState.captureError !== "" ? Color.urgent : root.faint
+              color: ObsiduousState.captureError !== "" ? Commons.Color.urgent : root.faint
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
             }
@@ -929,9 +930,9 @@ Ui.Panel {
                 height: vaultColumn.implicitHeight + Style.spacing.sm * 2
                 radius: Style.cornerRadius
                 color: current
-                  ? Style.selectedFillFor(root.foreground, Color.accent, Color.urgent)
+                  ? Style.selectedFillFor(root.foreground, Commons.Color.accent, Commons.Color.urgent)
                   : (vaultMouse.containsMouse
-                     ? Style.hoverFillFor(root.foreground, Color.accent, Color.urgent)
+                     ? Style.hoverFillFor(root.foreground, Commons.Color.accent, Commons.Color.urgent)
                      : "transparent")
 
                 MouseArea {
@@ -1002,11 +1003,11 @@ Ui.Panel {
                 height: applyHotkey.implicitHeight
                 radius: Style.cornerRadius
                 color: hotkeyField.recording
-                  ? Style.focusFillFor(root.foreground, Color.accent, Color.urgent)
+                  ? Style.focusFillFor(root.foreground, Commons.Color.accent, Commons.Color.urgent)
                   : Util.alpha(root.foreground, 0.04)
                 border.width: 1
                 border.color: hotkeyField.recording
-                  ? Color.accent : Util.alpha(root.foreground, 0.25)
+                  ? Commons.Color.accent : Util.alpha(root.foreground, 0.25)
 
                 property string captured: ObsiduousState.hotkey
                 property bool recording: false
@@ -1061,7 +1062,7 @@ Ui.Panel {
               Ui.Button {
                 id: applyHotkey
                 text: "Bind"
-                foreground: Color.accent
+                foreground: Commons.Color.accent
                 bordered: true
                 enabled: hotkeyField.captured !== ""
                 onClicked: ObsiduousState.applyHotkey(hotkeyField.captured)
@@ -1096,7 +1097,7 @@ Ui.Panel {
                     + "that would take it out."
                 return ""
               }
-              color: ObsiduousState.hotkeyError !== "" ? Color.urgent : root.faint
+              color: ObsiduousState.hotkeyError !== "" ? Commons.Color.urgent : root.faint
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
             }
